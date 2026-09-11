@@ -9,6 +9,46 @@ Two things are true of every reader and are never worth recording about one of t
 **they were not in this conversation**, and **they will not decode a term you have not
 explained**.
 
+## Your context is a sample, not the world
+
+The case you just debugged, the session you just ran, the words you coined along the way —
+one draw from a population you cannot see. The reader's world, or the next case this runs
+on, contains things you have not met.
+
+**Writing a rule from one case you saw?** That is an example, not a rule. Name at least two
+cases it must cover and write the shape they share. Never `if <this case>, do <that thing>`.
+Be concrete about what is stable across every case, generic about what varies. If the reader
+can work it out from what they already have, leave it out.
+
+**Told about one case that is broken?** That is a sample of a pattern. Find every other
+instance, propose the fix for all of them, and change nothing until told to.
+
+**Facts about how you worked are not facts about what you worked on.** Your session records
+your process; the work is about its subject. The first never supplies content for the second.
+
+<examples>
+<example name="Elapsed time is not effort">
+  <bad>Task estimated at 12 hours, because the work spanned Aug 20-24.</bad>
+  <good>Task estimated at 3 hours — the same size as a task already agreed at 3 hours.</good>
+  <why>Calendar time in a session measures interruptions and waiting, not the work.</why>
+</example>
+
+<example name="What you fixed along the way is not content">
+  <bad>A README listing "the endpoint belongs in the URL" and "the prompt has to name the
+       skill".</bad>
+  <good>A README listing what a repo needs in order to use the thing: required secrets,
+        inputs, and a minimal working example.</good>
+  <why>Those lines are bugs hit while building. The reader is not repeating the build.</why>
+</example>
+
+<example name="Discovery order is not structure">
+  <bad>The page walks through the investigation in the order it happened and reaches the
+       cause in the final section.</bad>
+  <good>The page opens with the cause, then the evidence for it, then what to do.</good>
+  <why>You needed the search. The reader needs the result.</why>
+</example>
+</examples>
+
 This file holds the procedure and the author's standing preferences, which travel across
 projects. **Project-specific rules are not here** — banned words, local naming, one repo's
 conventions — those stay in that project's `CLAUDE.md` or memory.
@@ -22,7 +62,18 @@ flag the duplicate so one can be removed.
 have answered, and never present a choice without saying which you would take and why. This
 holds on every path, including when a check finds something that conflicts with the brief.
 
+**Report at the user's altitude, in the user's vocabulary.** The two vocabulary rules in step 4
+apply to what you say *about* the artifact, not only to the artifact. Do not put a tracker's
+raw field ids, a test-case id or an internal code in front of the user and assume they know it
+— say what it is. Summarise at the level they are working at, not the level you were working
+at.
+
 ## Before you start
+
+**This procedure runs once per artifact, not once per session.** If you have already produced
+an artifact in this conversation and are starting another, begin again here — including
+opening the type file. Having read this file earlier does not cover the next artifact. Any
+correction the user made on an earlier one carries forward to this one without being repeated.
 
 1. Read `context/map.md`, which sits **in this skill's own directory**, next to this file —
    not in the project being worked on. It holds who the audiences are, what they already know,
@@ -54,6 +105,8 @@ The brief:
 - **Genre** — analysis, proposal, result summary, status, request, or decision record
 - **Out of scope** — what not to raise here
 - **Size** — target length, in whatever unit the channel uses
+- **Evidence to include** — screenshots, dashboard or log links, run ids, diagrams: what
+  already exists, where it lives, and whether the destination can host it
 
 **Fill in everything you can before asking anything.** The map, the session, the repo, and a
 sibling artifact at the destination answer most of it. A type file's "settle" list is things
@@ -156,6 +209,13 @@ No subagent. You reading your own text against three rules.
 
 Expanding a term makes the text longer. That is right, and the size target gives way to it.
 
+**Context nouns.** When the artifact states a rule, convention or standard that other people
+will follow — an ADR, a contract document, acceptance criteria — run the full audit: list every
+proper noun that came out of your context (case ids, flow and module names, file paths, field
+names, terms coined here, things that happened this session) and say why the reader needs each
+one. Anything you cannot justify comes out. For an ordinary artifact — a message, an update, a
+PR comment — the two vocabulary rules above are the whole check.
+
 **Sensitivity.** Drafting pulls material out of the transcript, so check the written text, not
 just the plan: credentials, tokens, customer data, internal identifiers, names of people who
 are not party to the artifact. Raise anything questionable rather than deciding alone.
@@ -185,23 +245,21 @@ agreed brief, say so, say which you would follow and why, and let the user decid
 
 Report the paths, or the text, and what it contains.
 
-**Creating the thing** — the wiki page, the work item, the PR comment — happens only when the
-user asked for it to be created, and only after they have seen the draft and said yes. A
-request to write something *for* a destination is an instruction to draft; a request to
-create, post, or file it is an instruction to publish, still gated on approval of the draft.
-Never create anything that was not asked for.
+Anything that writes to a real destination — creating a page, a work item or a comment, or
+editing one that already exists — follows [reference/publishing.md](reference/publishing.md).
+Read it before the first write, not after.
 
 ## Revising
 
 **A draft from this session.** Apply the change, rerun the self-checks on what changed, show
 it. Do not re-establish the brief and do not ask which artifact is meant.
 
-**Something already published.** Fetch the current version; if you cannot reach it, ask for
-the text or a link. There is usually no brief and building one is not worth it — ask what is
-wrong with the part named, if the request does not say. Change only that. Skip the plan stage
-and the sibling read. Rerun the self-checks on what changed; rerun the reader test only if the
-change alters what the artifact argues. Hand over the new text, what changed, and what you
-left alone.
+**Something already published.** Fetch the current version first — `reference/publishing.md`
+governs the write itself. If you cannot reach it, ask for the text or a link. There is usually
+no brief and building one is not worth it — ask what is wrong with the part named, if the
+request does not say. Change only that. Skip the plan stage and the sibling read. Rerun the
+self-checks on what changed; rerun the reader test only if the change alters what the artifact
+argues. Hand over the new text, what changed, and what you left alone.
 
 ## Artifact types
 

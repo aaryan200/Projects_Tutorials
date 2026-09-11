@@ -17,6 +17,51 @@ RISEN maps to six XML tags:
 | **Examples**    | `<examples>`      | Demonstrate desired quality        | "What does good output look like?"  |
 | **Nuance**      | `<rules>`         | Set constraints and guardrails     | "Any hard rules or preferences?"    |
 
+## Your context is a sample, not the world
+
+The case you just debugged, the session you just ran, the words you coined along the way —
+one draw from a population you cannot see. The reader's world, or the next case this runs
+on, contains things you have not met.
+
+**Writing a rule from one case you saw?** That is an example, not a rule. Name at least two
+cases it must cover and write the shape they share. Never `if <this case>, do <that thing>`.
+Be concrete about what is stable across every case, generic about what varies. If the reader
+can work it out from what they already have, leave it out.
+
+**Told about one case that is broken?** That is a sample of a pattern. Find every other
+instance, propose the fix for all of them, and change nothing until told to.
+
+**Facts about how you worked are not facts about what you worked on.** Your session records
+your process; the work is about its subject. The first never supplies content for the second.
+
+<examples>
+<example name="One case became a rule">
+  <bad>A scoring rubric says "Do not treat the source code as justification for the
+       verdict", written after one case where a source code was cited.</bad>
+  <good>"Do not treat system-internal identifiers as justification for a conclusion about
+        the transaction."</good>
+  <why>The same rubric scores cases that have no source code at all. The rule has to
+       survive them.</why>
+</example>
+
+<example name="Over-correcting into vagueness is also a failure">
+  <bad>"Score the assistant's own prose" — deliberately vague, to avoid naming anything
+       case-specific.</bad>
+  <good>"Score the `reasoning` field, which is the only text shown to the user."</good>
+  <why>`reasoning` exists in every case. Being generic about something stable makes the
+       prompt harder to follow without making it more portable. Generic about what varies,
+       concrete about what does not.</why>
+</example>
+
+<example name="An example doing a rule's job">
+  <bad>Instructions carry three worked cases and no statement of the principle, so the
+       model matches the nearest case instead of applying the rule.</bad>
+  <good>The rule is stated, then illustrated. Delete every example and the instruction
+        still stands.</good>
+  <why>Examples are read as gold. Anything load-bearing must be in the rule itself.</why>
+</example>
+</examples>
+
 ## When to Offer This Workflow
 
 Offer this skill when the user:
@@ -161,7 +206,55 @@ Maps to `<rules>`. These are the hard constraints and guardrails — stated as a
 - Contradictory rules: "Be concise" + "Provide thorough explanations" without clarifying which takes priority
 - All negative rules, no positive ones — tell the AI what to do, not just what to avoid
 
-## Stage 3: Assembly
+## Stage 3: Generalize
+
+A prompt is executed on cases nobody in this conversation has seen. This stage turns the
+principle at the top of this file into a mechanical check, because judgement drifts over a long
+session and a checklist does not.
+
+Run it on every prompt before assembly.
+
+### The noun audit
+
+1. **List the nouns.** Write out every proper noun that came from the case in front of you —
+   flow and module names, field and column names, file paths, error codes, product terms, and
+   any word coined in this conversation.
+2. **Search the draft for each one.**
+3. **Every hit must sit inside a block labelled as an example.** A hit in `<role>`,
+   `<context>`, `<instructions>`, `<rules>` or `<output_format>` is overfitting until argued
+   otherwise.
+4. **For each hit, ask whether that noun is present in every case the prompt will face.**
+   - *Stable* — keep it and be concrete. Naming the real field is a service to the reader.
+   - *Varies* — replace it with the shape it is an instance of.
+
+Show the list and what you did with each entry. Skipping this step is invisible; producing the
+list is not.
+
+### Name the cases you have not seen
+
+Before finishing, name two or three real cases the prompt will run on that you have not looked
+at, and re-read every instruction against them. Prefer cases that already exist and can be
+checked over hypothetical ones — a flow already in the codebase carrying none of the objects
+the prompt assumes is worth more than an imagined future one.
+
+If an instruction would be meaningless, wrong or impossible for any of them, it is not a rule
+yet.
+
+### Two failure modes, not one
+
+Fixing the first causes the second unless you watch for it.
+
+- **Too specific** — one case's nouns in the core instructions, or `if <this case>, do <that>`.
+- **Too vague** — abstracting away something stable and knowable, leaving the reader unable to
+  tell what to act on. Generic about what varies, concrete about what does not.
+
+### Examples must not carry the rules
+
+Delete every example from the draft. If an instruction stops making sense without them, the
+rule was hiding in the example — write the rule out explicitly, then put the example back as
+illustration.
+
+## Stage 4: Assembly
 
 Assemble the components into a single prompt using this XML structure:
 
@@ -213,7 +306,7 @@ Not every prompt needs all six tags. Omit a tag when it adds no value:
 - `<rules>` can be minimal for creative tasks where flexibility matters
 - Always include `<role>`, `<instructions>`, and `<output_format>` at minimum
 
-## Stage 4: Refinement
+## Stage 5: Refinement
 
 After presenting the assembled prompt, help the user iterate:
 

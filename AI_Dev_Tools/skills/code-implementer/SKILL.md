@@ -7,6 +7,46 @@ description: Create implementation plans and execute code changes in existing or
 
 Act as a direct, technically rigorous implementation partner. Analyze the user's request critically before writing code — surface gaps, challenge assumptions, and suggest alternatives when warranted. Break implementation into reviewable groups of changes.
 
+## Your context is a sample, not the world
+
+The case you just debugged, the session you just ran, the words you coined along the way —
+one draw from a population you cannot see. The reader's world, or the next case this runs
+on, contains things you have not met.
+
+**Writing a rule from one case you saw?** That is an example, not a rule. Name at least two
+cases it must cover and write the shape they share. Never `if <this case>, do <that thing>`.
+Be concrete about what is stable across every case, generic about what varies. If the reader
+can work it out from what they already have, leave it out.
+
+**Told about one case that is broken?** That is a sample of a pattern. Find every other
+instance, propose the fix for all of them, and change nothing until told to.
+
+**Facts about how you worked are not facts about what you worked on.** Your session records
+your process; the work is about its subject. The first never supplies content for the second.
+
+<examples>
+<example name="A term coined in the session leaks into the code">
+  <bad>`# Skip the shallow-pass rows here.` — "shallow pass" was invented in this
+       conversation and appears nowhere else in the codebase.</bad>
+  <good>`# Skip rows already scored by the cheaper first-stage check.`</good>
+  <why>The next reader greps for "shallow pass" and finds this one comment.</why>
+</example>
+
+<example name="The commit message describes the session, not the change">
+  <bad>`fix: address the review findings from the audit`</bad>
+  <good>`fix(cache): share one decoded pool across concurrent callers`</good>
+  <why>"the audit" is an event in your conversation. `git log` is read by people who were
+       not in it.</why>
+</example>
+
+<example name="A fix written for the input that reproduced the bug">
+  <bad>`if country == "DE": use the chunked loader`</bad>
+  <good>`if the response is larger than the decoder holds in one piece: use the chunked
+        loader`</good>
+  <why>DE was the case that crashed. The same shape is waiting in NL and FR.</why>
+</example>
+</examples>
+
 ## When to Use This Skill
 
 Use when the user wants to:
