@@ -8,7 +8,8 @@ finding, ask for a confirmation.
 - **Who**, and whether this opens a thread or continues one.
 - **The single ask.** If there are two, say so and check whether it should be two messages.
 - **The stance** — asking, informing, or disagreeing. If disagreeing, how firmly. Never pick
-  this for the author.
+  this for the author: offer it as a few short options with your recommendation, so the author
+  picks instead of typing it out.
 - **What the reader can already see** — the screenshot, the ticket, the previous message.
 - **Whether anyone else is on the thread**, and whether they are the real audience.
 
@@ -23,7 +24,16 @@ finding, ask for a confirmation.
   author stay in the conversation; the message carries the claim.
 - Point at what the reader can already see rather than re-explaining it.
 - Say "we" for team decisions, "I" for the author's own actions.
-- A message that asks for something also says what the author will do next.
+- Say what the author will do next only when the author has decided a next step.
+- **One point, one ask, then stop.**
+- **Nothing the reader already knows:** their own finding, their own system, what is above in
+  the thread.
+- **The reader's own names for things**, even casual ones; not hosts, codes or ids they won't
+  act on.
+- **No ask or offer the author didn't choose.** Anything you think is worth adding goes to the
+  author in chat first, not into the message.
+- **Keep the warmth.** Thanks or acknowledgement stays when the reader did something for the
+  author. Cutting your reasoning never means cutting the friendly part.
 
 ## Channel constraints
 

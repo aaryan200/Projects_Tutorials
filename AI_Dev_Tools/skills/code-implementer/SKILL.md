@@ -196,7 +196,7 @@ The plan may include writing test cases as code (if relevant to the implementati
 Execute the plan **one group at a time**, with a hard stop between groups:
 
 1. **Implement** the changes in the current group
-2. **Provide a commit message** following the project's commit conventions (fall back to conventional commits if none are established)
+2. **Provide a commit message** written with the write-for-others skill (its commit-message type): a short subject in the project's convention (conventional commits if none) and a one-to-three-bullet description of what changes and why. Not a file-by-file list
 3. **Stop** — end the turn and wait for the user to review, commit, and explicitly say to continue
 
 ### This pause is mandatory

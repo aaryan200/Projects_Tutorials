@@ -1,6 +1,6 @@
 ---
 name: write-for-others
-description: Draft or revise anything that will be read by someone who was not in this conversation — wiki page, analysis report, design doc, RFC, one-pager, ADR, MS Teams or Slack message, PR description or PR comment, issue-tracker story or task, status or standup update, release notes, email, or a document shown on a call. Use when the user says any of - draft a message, what should I say to X, write this up for the team, summarise what we did for X, create a wiki page or report or design doc or ADR, turn this into a ticket, create a story or tasks or an issue, add a PR comment, update the PR description, reply to a review comment, post an update in the channel, write my status update, something I can show on a call, make a deck. Use it for revising one of these that already exists, not only for new ones. Do not use it for code, code comments, docstrings, commit messages, a snippet the user is pasting into a terminal or config file, or anything the user is writing only for themselves.
+description: Draft or revise anything that will be read by someone who was not in this conversation — wiki page, analysis report, design doc, RFC, one-pager, ADR, MS Teams or Slack message, PR description or PR comment, issue-tracker story or task, status or standup update, release notes, email, or a document shown on a call. Use when the user says any of - draft a message, what should I say to X, write this up for the team, summarise what we did for X, create a wiki page or report or design doc or ADR, turn this into a ticket, create a story or tasks or an issue, add a PR comment, update the PR description, reply to a review comment, post an update in the channel, write my status update, something I can show on a call, make a deck, write a commit message. Use it for revising one of these that already exists, not only for new ones. Do not use it for code, code comments, docstrings, a snippet the user is pasting into a terminal or config file, or anything the user is writing only for themselves.
 ---
 
 # Write for others
@@ -269,6 +269,7 @@ argues. Hand over the new text, what changed, and what you left alone.
 | Team chat message | [types/chat-message.md](types/chat-message.md) |
 | Issue-tracker story, task, or issue | [types/work-item.md](types/work-item.md) |
 | PR description or PR comment | [types/pr-text.md](types/pr-text.md) |
+| Commit message (always the Direct path; the diff is the brief) | [types/commit-message.md](types/commit-message.md) |
 | Slide plan, or a document talked through on a call | [types/presentation.md](types/presentation.md) |
 
 A document that will also be presented is both. Settle and structure it as a document; apply
